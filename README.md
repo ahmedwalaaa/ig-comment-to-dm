@@ -1,5 +1,6 @@
 # Instagram Comment-to-DM Bot
 
+[![Tests](https://github.com/ahmedwalaaa/ig-comment-to-dm/actions/workflows/test.yml/badge.svg)](https://github.com/ahmedwalaaa/ig-comment-to-dm/actions/workflows/test.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com)
 [![Instagram Graph API](https://img.shields.io/badge/Instagram-Graph%20API-E4405F?logo=instagram&logoColor=white)](https://developers.facebook.com/docs/instagram-platform)
