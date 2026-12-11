@@ -1,0 +1,25 @@
+{
+  "name": "ig-comment-to-dm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Instagram comment-to-DM bot with keyword-based follow-up replies, managed from a Google Sheet",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/functions": "^2.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "keywords": [
+    "instagram",
+    "automation",
+    "webhook",
+    "vercel",
+    "google-sheets",
+    "chatbot"
+  ]
+}
