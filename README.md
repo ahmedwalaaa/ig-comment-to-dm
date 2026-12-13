@@ -102,7 +102,7 @@ You change keywords and messages in this sheet. No code, no GitHub. Changes go l
 |---|---|
 | `active` | `yes` or `no` |
 | `keywords` | Words in their message, separated by commas: `price, cost, how much` |
-| `reply` | What the bot answers |
+| `reply` | What the bot answers. Over 1,000 bytes (about 500 Arabic letters), it goes out as several DMs |
 
 The first matching row wins, so put specific rows on top.
 A row with keyword `DEFAULT` is sent when nothing matches (once in a row, never spammed). Delete that row to stay silent and answer yourself.

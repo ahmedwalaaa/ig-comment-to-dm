@@ -7,6 +7,7 @@ import {
   sendPrivateReply,
   replyToComment,
   sendDM,
+  splitMessage,
   getConversationHistory,
 } from "../lib/instagram.js";
 
@@ -134,7 +135,7 @@ async function onMessage(event, myId) {
   // Send the default only once in a row: skip if our last message was already it.
   const history = await getConversationHistory(senderId);
   const lastOurs = [...history].reverse().find((m) => m.role === "assistant");
-  if (lastOurs?.content === defaultReply) return;
+  if (lastOurs?.content === splitMessage(defaultReply).at(-1)) return;
 
   await sendDM(senderId, defaultReply);
 }
