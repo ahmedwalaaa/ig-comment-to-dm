@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { waitUntil } from "@vercel/functions";
 import { getSettings } from "../lib/sheet.js";
+import { firstTime } from "../lib/seen.js";
 import { wordMatch } from "../lib/match.js";
 import {
   sendPrivateReply,
@@ -85,6 +86,7 @@ async function safely(what, run) {
 async function onComment(c, myId) {
   if (!c?.id || c.from?.id === myId) return; // ignore our own replies
   if (c.parent_id) return; // ignore replies inside threads
+  if (!firstTime(c.id)) return;
 
   const text = (c.text || "").toLowerCase();
   const mediaId = c.media?.id;
@@ -116,6 +118,7 @@ async function onMessage(event, myId) {
   if (msg.is_echo || senderId === myId) return; // our own outgoing messages
   if (msg.is_deleted || msg.is_unsupported) return;
   if (!msg.text) return; // skip images, stickers, reactions
+  if (!firstTime(msg.mid)) return;
 
   const { replies, defaultReply } = await getSettings();
   const text = msg.text.toLowerCase();

@@ -201,6 +201,7 @@ ig-comment-to-dm/
 ├── lib/
 │   ├── instagram.js      # Instagram Graph API calls
 │   ├── match.js          # whole-word keyword matching (works with Arabic and emoji too)
+│   ├── seen.js           # skips events Instagram delivers twice
 │   └── sheet.js          # reads the Google Sheet (re-checks it at most once a minute)
 ├── sheet-template/       # the two tabs to import into Google Sheets
 ├── test/                 # node:test unit tests

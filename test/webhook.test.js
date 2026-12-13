@@ -83,6 +83,14 @@ test("the default reply is not sent twice in a row", async () => {
   assert.equal(sentDMs(calls).length, 0);
 });
 
+test("an event delivered twice is answered once", async () => {
+  const calls = mockFetch();
+  const dm = dmEvent({ mid: "m-twice", text: "price" });
+  const comment = commentEvent({ id: "c-twice", text: "audit", from: { id: "fan1" } });
+  for (const event of [dm, dm, comment, comment]) await handleEvent(event);
+  assert.equal(sentDMs(calls).length, 2);
+});
+
 test("ignores echoes, deleted messages and images", async () => {
   const calls = mockFetch();
   await handleEvent(dmEvent({ mid: "m-echo", text: "price", is_echo: true }));
