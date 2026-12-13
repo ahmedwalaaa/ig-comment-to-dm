@@ -147,6 +147,15 @@ After this, change keywords and messages only in the Google Sheet. No redeploy n
 
 ## Step 5 — Test
 
+First, check your setup from your computer. Copy `.env.example` to `.env`, fill in the same values and run:
+
+```bash
+npm install
+npm run check
+```
+
+It tests the access token and the sheet, and tells you what to fix. It sends nothing to anyone.
+
 1. While the app is in **Development** mode, only accounts with a role on the app work. Add a second Instagram account as an **Instagram Tester** (App roles → Roles), accept the invite in that account's Instagram settings.
 2. From that test account, comment `AUDIT` on one of your posts.
 3. You should get the DM within seconds. Reply with "how much?" to see a fixed reply.
@@ -200,10 +209,12 @@ ig-comment-to-dm/
 ├── api/
 │   └── webhook.js        # receives Instagram events, verifies signatures, routes comments and DMs
 ├── lib/
+│   ├── check.js          # looks for setup mistakes (npm run check)
 │   ├── instagram.js      # Instagram Graph API calls
 │   ├── match.js          # whole-word keyword matching (works with Arabic and emoji too)
 │   ├── seen.js           # skips events Instagram delivers twice
 │   └── sheet.js          # reads the Google Sheet (re-checks it at most once a minute)
+├── scripts/check.js      # prints the result of the setup check
 ├── sheet-template/       # the two tabs to import into Google Sheets
 ├── test/                 # node:test unit tests
 ├── config.js             # backup settings, used only if no sheet is set up

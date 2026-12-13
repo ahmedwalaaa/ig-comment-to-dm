@@ -11,7 +11,8 @@
     "@vercel/functions": "^2.0.0"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "check": "node --env-file=.env scripts/check.js"
   },
   "license": "MIT",
   "keywords": [
