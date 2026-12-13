@@ -53,6 +53,17 @@ test("ignores other comments, its own comments and replies inside threads", asyn
   assert.equal(calls.length, 0);
 });
 
+test("one failing event does not stop the others in the same batch", async (t) => {
+  t.mock.method(console, "error", () => {});
+  const calls = mockFetch((url, { body }) =>
+    body?.includes("c-broken") ? Response.json({ error: "gone" }, { status: 400 }) : undefined
+  );
+  const body = commentEvent({ id: "c-broken", text: "audit", from: { id: "fan1" } });
+  body.entry.push(...commentEvent({ id: "c-fine", text: "audit", from: { id: "fan2" } }).entry);
+  await handleEvent(body);
+  assert.ok(sentDMs(calls).some((dm) => dm.recipient.comment_id === "c-fine"));
+});
+
 test("a DM with a keyword gets that reply", async () => {
   const calls = mockFetch();
   await handleEvent(dmEvent({ mid: "m-price", text: "How much is it?" }));

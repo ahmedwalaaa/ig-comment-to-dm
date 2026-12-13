@@ -64,12 +64,21 @@ export async function handleEvent(body) {
   for (const entry of body.entry || []) {
     // Comments on posts / reels
     for (const change of entry.changes || []) {
-      if (change.field === "comments") await onComment(change.value, myId);
+      if (change.field === "comments") await safely("Comment", () => onComment(change.value, myId));
     }
     // DMs
     for (const event of entry.messaging || []) {
-      await onMessage(event, myId);
+      await safely("Message", () => onMessage(event, myId));
     }
+  }
+}
+
+/** Meta sends events in batches: one that fails must not stop the others. */
+async function safely(what, run) {
+  try {
+    await run();
+  } catch (err) {
+    console.error(`${what} failed:`, err.message);
   }
 }
 
