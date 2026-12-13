@@ -44,7 +44,11 @@ export async function POST(request) {
 
 function validSignature(raw, header) {
   const secret = process.env.APP_SECRET;
-  if (!secret) return true; // allow local testing without a secret
+  if (!secret) {
+    if (!process.env.VERCEL) return true; // allow local testing without a secret
+    console.error("APP_SECRET is not set, so every event is rejected. Add it in Vercel and redeploy.");
+    return false;
+  }
   if (!header) return false;
   const expected =
     "sha256=" + crypto.createHmac("sha256", secret).update(raw).digest("hex");

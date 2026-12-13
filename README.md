@@ -18,7 +18,7 @@ Someone comments **AUDIT** (or any keyword in your Google Sheet) on your reel â†
 - **Auto-replies in DMs:** keyword rules for follow-up messages, plus an optional default that is never sent twice in a row
 - **No-code control panel:** a Google Sheet. Edits go live in about a minute, with no redeploy
 - **Per-post targeting:** limit a trigger to specific posts or reels
-- **Secure by default:** every webhook is checked with an HMAC-SHA256 signature using a timing-safe comparison
+- **Secure by default:** every webhook is checked with an HMAC-SHA256 signature using a timing-safe comparison. If the app secret is missing on Vercel, events are refused
 - **Resilient:** caches the sheet, keeps the last good copy if Google is down, and falls back to `config.js`
 - **Zero cost, zero dependencies** beyond `@vercel/functions`. It runs on Vercel's free tier
 

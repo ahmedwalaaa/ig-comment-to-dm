@@ -23,6 +23,16 @@ test("accepts a signed event and rejects a missing or wrong signature", async ()
   assert.equal(await post({}), 401);
 });
 
+test("without APP_SECRET, deployed events are rejected and local ones still work", async (t) => {
+  mockFetch();
+  t.mock.method(console, "error", () => {});
+  delete process.env.APP_SECRET;
+  const post = () => POST(webhookRequest({ object: "page" })).then((r) => r.status);
+  assert.equal(await post(), 200);
+  process.env.VERCEL = "1";
+  assert.equal(await post(), 401);
+});
+
 test("rejects a signed body that is not JSON", async () => {
   const res = await POST(webhookRequest("nope", { "x-hub-signature-256": sign("nope") }));
   assert.equal(res.status, 400);
