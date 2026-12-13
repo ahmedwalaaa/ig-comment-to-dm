@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { waitUntil } from "@vercel/functions";
 import { getSettings } from "../lib/sheet.js";
 import { firstTime } from "../lib/seen.js";
-import { wordMatch } from "../lib/match.js";
+import { containsKeyword, wordMatch } from "../lib/match.js";
 import {
   sendPrivateReply,
   replyToComment,
@@ -88,14 +88,13 @@ async function onComment(c, myId) {
   if (c.parent_id) return; // ignore replies inside threads
   if (!firstTime(c.id)) return;
 
-  const text = (c.text || "").toLowerCase();
   const mediaId = c.media?.id;
 
   const { triggers } = await getSettings();
   const trigger = triggers.find(
     (t) =>
       (!t.mediaIds?.length || t.mediaIds.includes(mediaId)) &&
-      t.keywords.some((k) => wordMatch(text, k.toLowerCase()))
+      t.keywords.some((k) => wordMatch(c.text, k))
   );
   if (!trigger) return;
 
@@ -121,9 +120,8 @@ async function onMessage(event, myId) {
   if (!firstTime(msg.mid)) return;
 
   const { replies, defaultReply } = await getSettings();
-  const text = msg.text.toLowerCase();
   const rule = replies.find((r) =>
-    r.keywords.some((k) => text.includes(k.toLowerCase()))
+    r.keywords.some((k) => containsKeyword(msg.text, k))
   );
 
   if (rule) {

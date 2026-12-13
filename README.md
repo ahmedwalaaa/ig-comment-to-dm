@@ -17,6 +17,7 @@ Someone comments **AUDIT** (or any keyword in your Google Sheet) on your reel �
 - **Public comment replies:** random pick from a list ("Check your DMs 📩"), so replies don't look robotic
 - **Auto-replies in DMs:** keyword rules for follow-up messages, plus an optional default that is never sent twice in a row
 - **No-code control panel:** a Google Sheet. Edits go live in about a minute, with no redeploy
+- **Understands Arabic typing:** the keyword `سعر` also matches `السعر` and `والسعر`, and `أسعار` matches `اسعار`
 - **Per-post targeting:** limit a trigger to specific posts or reels
 - **Secure by default:** every webhook is checked with an HMAC-SHA256 signature using a timing-safe comparison. If the app secret is missing on Vercel, events are refused
 - **Resilient:** caches the sheet, keeps the last good copy if Google is down, and falls back to `config.js`
