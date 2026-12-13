@@ -186,10 +186,11 @@ Everything is free. Note: Vercel's free Hobby plan is meant for non-commercial u
 ## Running the tests
 
 ```bash
+npm install
 npm test
 ```
 
-The tests cover the CSV parser (quotes, commas and line breaks inside cells) and the keyword matching. They need no network or Instagram account.
+The tests cover the webhook (signatures, comments, DMs), the CSV parser and the keyword matching. Instagram is simulated, so they need no network or account. GitHub runs them on Node.js 20, 22 and 24 after every push.
 
 ## Project structure
 
